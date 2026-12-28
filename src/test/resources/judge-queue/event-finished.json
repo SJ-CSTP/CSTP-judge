@@ -1,0 +1,1 @@
+{"version":1,"type":"FINISHED","jobId":"7f1c2f0e-9a55-4c0e-8a37-2f4f0f7a1b11","submissionId":42,"workerId":"judge-1","verdict":"WRONG_ANSWER","compileMessage":null,"results":[{"testCaseId":1,"verdict":"ACCEPTED","timeMs":3,"memoryKb":1200,"actualOutput":"3\n"},{"testCaseId":2,"verdict":"WRONG_ANSWER","timeMs":3,"memoryKb":null,"actualOutput":"11\n"}]}
