@@ -1,0 +1,35 @@
+{
+  "title": "두 수의 합",
+  "description": "정수 두 개를 입력받아 더한 값을 출력하세요.\n\n입력: 한 줄에 정수 a, b 가 공백으로 구분되어 주어집니다. (-1000000 이상 1000000 이하)\n출력: a + b 를 한 줄에 출력합니다.\n\n힌트: scanf 에서 변수 이름 앞에 & 를 붙이는 것을 잊지 마세요.",
+  "maxScore": 100,
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 64,
+  "testCases": [
+    {
+      "input": "1 2\n",
+      "expectedOutput": "3\n",
+      "hidden": false
+    },
+    {
+      "input": "-5 3\n",
+      "expectedOutput": "-2\n",
+      "hidden": false
+    },
+    {
+      "input": "0 0\n",
+      "expectedOutput": "0\n",
+      "hidden": true
+    },
+    {
+      "input": "1000000 1000000\n",
+      "expectedOutput": "2000000\n",
+      "hidden": true
+    },
+    {
+      "input": "-1000000 -999999\n",
+      "expectedOutput": "-1999999\n",
+      "hidden": true
+    }
+  ],
+  "solution": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", a + b);\n    return 0;\n}\n"
+}

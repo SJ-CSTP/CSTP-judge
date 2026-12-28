@@ -1,0 +1,30 @@
+{
+  "title": "구구단 한 단",
+  "description": "정수 n 을 입력받아 구구단 n 단을 출력하세요.\n\n입력: 정수 n 이 주어집니다. (1 이상 99 이하)\n출력: 1부터 9까지 곱한 결과를 아홉 줄로 출력합니다. 형식은 \"2 x 1 = 2\" 와 같습니다.\n\n힌트: for 문을 사용하면 printf 를 한 번만 써도 됩니다.",
+  "maxScore": 100,
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 64,
+  "testCases": [
+    {
+      "input": "2\n",
+      "expectedOutput": "2 x 1 = 2\n2 x 2 = 4\n2 x 3 = 6\n2 x 4 = 8\n2 x 5 = 10\n2 x 6 = 12\n2 x 7 = 14\n2 x 8 = 16\n2 x 9 = 18\n",
+      "hidden": false
+    },
+    {
+      "input": "7\n",
+      "expectedOutput": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n",
+      "hidden": false
+    },
+    {
+      "input": "1\n",
+      "expectedOutput": "1 x 1 = 1\n1 x 2 = 2\n1 x 3 = 3\n1 x 4 = 4\n1 x 5 = 5\n1 x 6 = 6\n1 x 7 = 7\n1 x 8 = 8\n1 x 9 = 9\n",
+      "hidden": true
+    },
+    {
+      "input": "99\n",
+      "expectedOutput": "99 x 1 = 99\n99 x 2 = 198\n99 x 3 = 297\n99 x 4 = 396\n99 x 5 = 495\n99 x 6 = 594\n99 x 7 = 693\n99 x 8 = 792\n99 x 9 = 891\n",
+      "hidden": true
+    }
+  ],
+  "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= 9; i++) {\n        printf(\"%d x %d = %d\\n\", n, i, n * i);\n    }\n    return 0;\n}\n"
+}

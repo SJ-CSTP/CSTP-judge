@@ -1,0 +1,60 @@
+{
+  "title": "학점 구하기",
+  "description": "점수를 입력받아 학점을 출력하세요.\n\n90점 이상은 A, 80점 이상은 B, 70점 이상은 C, 60점 이상은 D, 60점 미만은 F 입니다.\n\n입력: 0 이상 100 이하의 정수 점수가 주어집니다.\n출력: 학점을 대문자 한 글자로 출력합니다.",
+  "maxScore": 100,
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 64,
+  "testCases": [
+    {
+      "input": "95\n",
+      "expectedOutput": "A\n",
+      "hidden": false
+    },
+    {
+      "input": "83\n",
+      "expectedOutput": "B\n",
+      "hidden": false
+    },
+    {
+      "input": "42\n",
+      "expectedOutput": "F\n",
+      "hidden": false
+    },
+    {
+      "input": "90\n",
+      "expectedOutput": "A\n",
+      "hidden": true
+    },
+    {
+      "input": "89\n",
+      "expectedOutput": "B\n",
+      "hidden": true
+    },
+    {
+      "input": "70\n",
+      "expectedOutput": "C\n",
+      "hidden": true
+    },
+    {
+      "input": "60\n",
+      "expectedOutput": "D\n",
+      "hidden": true
+    },
+    {
+      "input": "59\n",
+      "expectedOutput": "F\n",
+      "hidden": true
+    },
+    {
+      "input": "100\n",
+      "expectedOutput": "A\n",
+      "hidden": true
+    },
+    {
+      "input": "0\n",
+      "expectedOutput": "F\n",
+      "hidden": true
+    }
+  ],
+  "solution": "#include <stdio.h>\n\nint main(void) {\n    int score;\n    scanf(\"%d\", &score);\n    if (score >= 90) printf(\"A\\n\");\n    else if (score >= 80) printf(\"B\\n\");\n    else if (score >= 70) printf(\"C\\n\");\n    else if (score >= 60) printf(\"D\\n\");\n    else printf(\"F\\n\");\n    return 0;\n}\n"
+}

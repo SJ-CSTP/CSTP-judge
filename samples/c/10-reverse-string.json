@@ -1,0 +1,35 @@
+{
+  "title": "문자열 뒤집기",
+  "description": "한 줄을 입력받아 거꾸로 출력하세요. 줄에는 공백이 들어 있을 수 있습니다.\n\n입력: 영문자, 숫자, 공백으로 된 길이 1 이상 100 이하의 한 줄이 주어집니다. 공백으로 시작하지 않습니다.\n출력: 뒤집은 줄을 출력합니다.\n\n힌트: scanf(\"%s\") 는 공백에서 멈춥니다. fgets 를 쓰고 끝의 줄바꿈 문자를 지워 보세요.",
+  "maxScore": 100,
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 64,
+  "testCases": [
+    {
+      "input": "hello\n",
+      "expectedOutput": "olleh\n",
+      "hidden": false
+    },
+    {
+      "input": "C is fun\n",
+      "expectedOutput": "nuf si C\n",
+      "hidden": false
+    },
+    {
+      "input": "a\n",
+      "expectedOutput": "a\n",
+      "hidden": true
+    },
+    {
+      "input": "abc 123 XYZ\n",
+      "expectedOutput": "ZYX 321 cba\n",
+      "hidden": true
+    },
+    {
+      "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\n",
+      "expectedOutput": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+      "hidden": true
+    }
+  ],
+  "solution": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[102];\n    fgets(s, sizeof s, stdin);\n    s[strcspn(s, \"\\n\")] = '\\0';\n    for (int i = (int)strlen(s) - 1; i >= 0; i--) {\n        putchar(s[i]);\n    }\n    putchar('\\n');\n    return 0;\n}\n"
+}

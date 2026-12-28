@@ -1,0 +1,40 @@
+{
+  "title": "평균 구하기",
+  "description": "정수 n 개를 입력받아 평균을 소수점 아래 둘째 자리까지 출력하세요.\n\n입력: 첫 줄에 개수 n (1 이상 100 이하), 둘째 줄에 정수 n 개가 주어집니다. (각 0 이상 1000 이하)\n출력: 평균을 소수점 아래 둘째 자리까지 출력합니다.\n\n힌트: 정수끼리 나누면 소수점 아래가 버려집니다. (double) 로 형을 바꿔 보세요.",
+  "maxScore": 100,
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 64,
+  "testCases": [
+    {
+      "input": "3\n80 90 100\n",
+      "expectedOutput": "90.00\n",
+      "hidden": false
+    },
+    {
+      "input": "2\n1 2\n",
+      "expectedOutput": "1.50\n",
+      "hidden": false
+    },
+    {
+      "input": "3\n1 1 2\n",
+      "expectedOutput": "1.33\n",
+      "hidden": false
+    },
+    {
+      "input": "1\n0\n",
+      "expectedOutput": "0.00\n",
+      "hidden": true
+    },
+    {
+      "input": "6\n1 2 3 4 5 5\n",
+      "expectedOutput": "3.33\n",
+      "hidden": true
+    },
+    {
+      "input": "5\n1000 999 998 997 1\n",
+      "expectedOutput": "799.00\n",
+      "hidden": true
+    }
+  ],
+  "solution": "#include <stdio.h>\n\nint main(void) {\n    int n, x, sum = 0;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &x);\n        sum += x;\n    }\n    printf(\"%.2f\\n\", (double)sum / n);\n    return 0;\n}\n"
+}
