@@ -19,7 +19,7 @@ import tools.jackson.databind.json.JsonMapper;
 public class JudgeWorker {
     private static final Logger log = LoggerFactory.getLogger(JudgeWorker.class);
 
-    // docker stop 은 10초 뒤 강제 종료하므로 그 안에 끝낸다.
+    // docker stop 의 기본값(10초)과 배포 설정(15초) 안에 끝낸다.
     private static final long DRAIN_SECONDS = 6;
     private static final long CANCEL_SECONDS = 2;
     private static final long RETRY_MS = 1000;

@@ -26,9 +26,9 @@ JUDGE_SANDBOX_IMAGE=cstp-judge-sandbox:test ./gradlew bootRun
 배포
 - 워커에 `/var/run/docker.sock` 을 연결한다. 호스트의 Docker 를 제어하는 권한이므로 다른 서비스와 같은 서버에 두지 않는다.
 - 샌드박스 이미지도 미리 받아 둔다(`docker pull ghcr.io/sj-cstp/tutoring-judge-sandbox:<태그>`). 방화벽을 닫은 뒤에는 받을 수 없다.
-- 종료 신호를 받으면 6초까지 기다렸다가 끝나지 않은 작업을 큐로 되돌린다. 강제 종료까지 10초를 준다(compose 기본값). 그 전에 죽어도 다음 시작 때 복구한다.
+- 종료 신호를 받으면 6초까지 기다렸다가 끝나지 않은 작업을 큐로 되돌린다. 보통 7초, 길어도 9초쯤 걸리고 Redis 가 응답하지 않으면 더 걸리므로 강제 종료까지 15초를 준다(`stop_grace_period`). 그 전에 죽어도 다음 시작 때 복구한다.
 
-이미지: `main` 은 `dev` 와 커밋 SHA, `v1.2.3` 태그는 `1.2.3` 과 `prod`.
+이미지: `main` 은 `dev` 와 커밋 SHA, `v1.2.3` 태그는 `v1.2.3` 과 `prod`.
 
 ## 격리
 

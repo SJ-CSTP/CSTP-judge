@@ -57,10 +57,10 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      # main: dev 와 커밋 SHA, 태그 v1.2.3: 1.2.3 과 prod. 워커는 같은 커밋의 샌드박스(첫 태그)를 가리킨다.
+      # main: dev 와 커밋 SHA, 태그 v1.2.3: v1.2.3 과 prod(배포 스크립트와 다른 레포의 표기와 같게 v 를 남긴다). 워커는 같은 커밋의 샌드박스(첫 태그)를 가리킨다.
       - name: 이미지 만들고 올리기
         run: |
-          if [ "$GITHUB_REF_TYPE" = tag ]; then tags="${GITHUB_REF_NAME#v} prod"; else tags="$GITHUB_SHA dev"; fi
+          if [ "$GITHUB_REF_TYPE" = tag ]; then tags="$GITHUB_REF_NAME prod"; else tags="$GITHUB_SHA dev"; fi
           build() {
             image=$1; shift
             args=(); for tag in $tags; do args+=(-t "$image:$tag"); done
