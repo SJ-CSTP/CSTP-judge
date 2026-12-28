@@ -23,6 +23,7 @@ jobs:
       - run: docker build -t cstp-judge-worker:test --build-arg SANDBOX_IMAGE=cstp-judge-sandbox:test .
       # 워커 이미지가 docker.sock 으로 채점하는지 확인하고 시간을 남긴다.
       - run: python3 scripts/measure.py 10 1 2 | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash # 파이프 앞 명령의 실패도 잡는다(pipefail)
       - uses: actions/upload-artifact@v4
         if: always()
         with:

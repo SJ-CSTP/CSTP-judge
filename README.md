@@ -61,7 +61,7 @@ JUDGE_SANDBOX_IMAGE=cstp-judge-sandbox:test ./gradlew bootRun
 | 2 | 9.0초 | 0.90초 | 1.81초 |
 | 4 | 7.7초 | 0.77초 | 3.09초 |
 
-2026-12-29, MacBook Air(Apple M5), Docker Desktop 29.5(CPU 10개, 메모리 8GB), 다른 컨테이너 12개가 떠 있는 상태. 실제 서버에서는 `python3 scripts/measure.py` 로 다시 잰다. CI 의 측정값은 실행 요약에 남는다.
+2026-12-29, MacBook Air(Apple M5), Docker Desktop 29.5(CPU 10개, 메모리 8GB), 다른 컨테이너 12개가 떠 있는 상태. 실제 서버에서는 `python3 scripts/measure.py` 로 다시 잰다. GitHub Actions(ubuntu-latest, x86_64)에서는 동시 1 이 1.16초, 동시 2 가 1.44초였고, 실행할 때마다 요약에 남는다.
 
 다른 엔진과의 비교는 [docs/engine-comparison.md](docs/engine-comparison.md).
 

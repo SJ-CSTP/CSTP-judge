@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.testcontainers.DockerClientFactory;
+import org.testcontainers.images.builder.ImageFromDockerfile;
 
 class DockerEngineTest {
     private static final Limits LIMITS = new Limits(1000, 64, 1024 * 1024);
@@ -84,12 +85,21 @@ class DockerEngineTest {
     @Test
     void 이미지나_컴파일러_문제는_환경_오류다() {
         try (var missing = new DockerEngine("cstp-judge-sandbox:none", "engine-test");
-                var noCompiler = new DockerEngine("alpine:3.22", "engine-test")) {
+                var broken = new DockerEngine(imageWithBrokenCompiler(), "engine-test")) {
             assertThatThrownBy(() -> missing.compile("int main(void){}")).isInstanceOf(EngineException.class);
-            assertThatThrownBy(() -> noCompiler.compile("int main(void){}")).isInstanceOf(EngineException.class);
+            assertThatThrownBy(() -> broken.compile("int main(void){}")).isInstanceOf(EngineException.class)
+                    .hasMessageContaining("컴파일러가 동작하지 않습니다");
             assertThatThrownBy(() -> engine.run("not elf".getBytes(UTF_8), new byte[0], LIMITS))
                     .isInstanceOf(EngineException.class);
         }
+    }
+
+    /** gcc 는 있지만 본체인 cc1 이 없어, 오류만 보면 튜티의 컴파일 오류처럼 보이는 이미지. */
+    private static String imageWithBrokenCompiler() {
+        return new ImageFromDockerfile("cstp-judge-sandbox-broken:test", false)
+                .withDockerfileFromBuilder(b -> b.from("cstp-judge-sandbox:test")
+                        .user("0").run("find /usr/libexec -name cc1 -delete").user("10001:10001").build())
+                .get();
     }
 
     @Test
