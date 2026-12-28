@@ -116,13 +116,13 @@ class JudgeWorkerTest {
 
     @Test
     void 지난_실행이_남긴_작업을_먼저_처리하고_다른_워커의_것은_두고_본다() {
+        worker = new JudgeWorker(queue, engine, "w1", 1);
         redis.lpush(PROCESSING, job("old1"), job("old2"));
         redis.lpush(JudgeQueues.jobsProcessing("w2"), job("other"));
         redis.lpush(JudgeQueues.JOBS, job("new"));
         worker.start();
         awaitFinished(3);
-        assertThat(events().stream().filter(e -> e.type() == JudgeEvent.Type.STARTED).map(JudgeEvent::jobId).limit(2))
-                .containsExactlyInAnyOrder("old1", "old2");
+        assertThat(finished()).containsExactly("old1", "old2", "new");
         assertThat(redis.llen(JudgeQueues.jobsProcessing("w2"))).isEqualTo(1);
     }
 
