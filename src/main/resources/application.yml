@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: cstp-judge
+  main:
+    banner-mode: off
+    keep-alive: true
+judge:
+  redis-host: ${REDIS_HOST:localhost}
+  redis-port: ${REDIS_PORT:6379}
+  redis-password: ${REDIS_PASSWORD:}
+  concurrency: ${JUDGE_CONCURRENCY:2}
+  # 재시작해도 같은 값이어야 처리 중이던 작업을 되찾는다. 비어 있으면 호스트 이름.
+  worker-id: ${JUDGE_WORKER_ID:}
+  sandbox-image: ${JUDGE_SANDBOX_IMAGE:ghcr.io/sj-cstp/tutoring-judge-sandbox:dev}

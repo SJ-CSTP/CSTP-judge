@@ -1,0 +1,40 @@
+{
+  "title": "피보나치 수",
+  "description": "피보나치 수열은 0, 1 로 시작하고 그다음부터는 앞의 두 수를 더한 값입니다. (0, 1, 1, 2, 3, 5, 8, ...)\nn 을 입력받아 n 번째 피보나치 수를 출력하세요. 0 번째 수는 0, 1 번째 수는 1 입니다.\n\n입력: 정수 n 이 주어집니다. (0 이상 90 이하)\n출력: n 번째 피보나치 수를 출력합니다.\n\n힌트: 큰 수는 int 에 들어가지 않습니다. long long 과 %lld 를 사용하세요. 재귀로 풀면 n 이 클 때 시간 초과가 날 수 있습니다.",
+  "maxScore": 100,
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 64,
+  "testCases": [
+    {
+      "input": "6\n",
+      "expectedOutput": "8\n",
+      "hidden": false
+    },
+    {
+      "input": "10\n",
+      "expectedOutput": "55\n",
+      "hidden": false
+    },
+    {
+      "input": "0\n",
+      "expectedOutput": "0\n",
+      "hidden": true
+    },
+    {
+      "input": "1\n",
+      "expectedOutput": "1\n",
+      "hidden": true
+    },
+    {
+      "input": "47\n",
+      "expectedOutput": "2971215073\n",
+      "hidden": true
+    },
+    {
+      "input": "90\n",
+      "expectedOutput": "2880067194370816120\n",
+      "hidden": true
+    }
+  ],
+  "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    long long a = 0, b = 1;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        long long next = a + b;\n        a = b;\n        b = next;\n    }\n    printf(\"%lld\\n\", a);\n    return 0;\n}\n"
+}

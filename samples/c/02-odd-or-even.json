@@ -1,0 +1,40 @@
+{
+  "title": "홀수와 짝수",
+  "description": "정수 하나를 입력받아 짝수이면 even, 홀수이면 odd 를 출력하세요.\n\n입력: 정수 n 이 주어집니다. (-1000000 이상 1000000 이하)\n출력: even 또는 odd 를 출력합니다.\n\n힌트: 음수를 2로 나눈 나머지는 -1 이 될 수 있습니다. 0 은 짝수입니다.",
+  "maxScore": 100,
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 64,
+  "testCases": [
+    {
+      "input": "4\n",
+      "expectedOutput": "even\n",
+      "hidden": false
+    },
+    {
+      "input": "7\n",
+      "expectedOutput": "odd\n",
+      "hidden": false
+    },
+    {
+      "input": "0\n",
+      "expectedOutput": "even\n",
+      "hidden": false
+    },
+    {
+      "input": "-3\n",
+      "expectedOutput": "odd\n",
+      "hidden": true
+    },
+    {
+      "input": "-1000000\n",
+      "expectedOutput": "even\n",
+      "hidden": true
+    },
+    {
+      "input": "999999\n",
+      "expectedOutput": "odd\n",
+      "hidden": true
+    }
+  ],
+  "solution": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    if (n % 2 == 0) {\n        printf(\"even\\n\");\n    } else {\n        printf(\"odd\\n\");\n    }\n    return 0;\n}\n"
+}

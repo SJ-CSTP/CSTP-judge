@@ -1,0 +1,50 @@
+{
+  "title": "소수 판별 함수",
+  "description": "정수를 받아 소수이면 1, 아니면 0 을 돌려주는 함수 is_prime 을 만들고, 입력받은 수가 소수인지 출력하세요.\n\n입력: 정수 n 이 주어집니다. (1 이상 1000000 이하)\n출력: 소수이면 prime, 아니면 not prime 을 출력합니다.\n\n힌트: 1 은 소수가 아닙니다. 2부터 n-1 까지 모두 나눠 보지 않고, i * i 가 n 이하인 동안만 확인해도 됩니다.",
+  "maxScore": 100,
+  "timeLimitMs": 1000,
+  "memoryLimitMb": 64,
+  "testCases": [
+    {
+      "input": "7\n",
+      "expectedOutput": "prime\n",
+      "hidden": false
+    },
+    {
+      "input": "12\n",
+      "expectedOutput": "not prime\n",
+      "hidden": false
+    },
+    {
+      "input": "1\n",
+      "expectedOutput": "not prime\n",
+      "hidden": false
+    },
+    {
+      "input": "2\n",
+      "expectedOutput": "prime\n",
+      "hidden": true
+    },
+    {
+      "input": "9\n",
+      "expectedOutput": "not prime\n",
+      "hidden": true
+    },
+    {
+      "input": "999983\n",
+      "expectedOutput": "prime\n",
+      "hidden": true
+    },
+    {
+      "input": "1000000\n",
+      "expectedOutput": "not prime\n",
+      "hidden": true
+    },
+    {
+      "input": "994009\n",
+      "expectedOutput": "not prime\n",
+      "hidden": true
+    }
+  ],
+  "solution": "#include <stdio.h>\n\nint is_prime(int n) {\n    if (n < 2) return 0;\n    for (int i = 2; i * i <= n; i++) {\n        if (n % i == 0) return 0;\n    }\n    return 1;\n}\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%s\\n\", is_prime(n) ? \"prime\" : \"not prime\");\n    return 0;\n}\n"
+}
